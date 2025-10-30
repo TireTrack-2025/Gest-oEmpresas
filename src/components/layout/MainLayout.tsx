@@ -1,8 +1,8 @@
 // src/components/layout/MainLayout.tsx
-import React from 'react';
+import React from 'react'; // Mantido para garantir que o JSX compile corretamente
 import { Outlet } from 'react-router-dom';
-import { Menu, Truck, Settings, LogOut, LayoutDashboard, ChevronDown } from 'lucide-react';
-import { useAuth } from '@/contexts/AuthContext'; // Contém a função logout
+import { Truck, Settings, LogOut, LayoutDashboard, ChevronDown } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext'; 
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -14,7 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Link } from 'react-router-dom'; // Importe o Link para navegação
+import { Link } from 'react-router-dom';
 
 // --- Componente da Sidebar (Navegação Esquerda) ---
 const Sidebar = () => {
@@ -54,7 +54,7 @@ const Sidebar = () => {
 
 // --- Componente do Header (Barra Superior) ---
 const Header = () => {
-    // ⬅️ CORREÇÃO 1: Obter a função 'logout' do contexto
+    // ⬅️ CORREÇÃO 1: Obter a função 'logout' do contexto
     const { user, logout } = useAuth(); 
 
     const initials = user ? user.nome.split(' ').map(n => n[0]).join('') : 'UN';
@@ -88,8 +88,8 @@ const Header = () => {
                         <span>Configurações</span>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    
-                    {/* ⬅️ CORREÇÃO 2: Ligar o onClick à função logout */}
+                    
+                    {/* ⬅️ CORREÇÃO 2: Ligar o onClick à função logout */}
                     <DropdownMenuItem onClick={logout} className="cursor-pointer">
                         <LogOut className="mr-2 h-4 w-4" />
                         <span>Sair</span>
