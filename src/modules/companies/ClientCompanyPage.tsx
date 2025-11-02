@@ -1,20 +1,12 @@
 // src/modules/companies/ClientCompanyPage.tsx
 
-<<<<<<< HEAD
-import React, { useState, useEffect, useMemo } from 'react';
-=======
-import { useState, useEffect, useMemo } from 'react';
->>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
+import React, { useState, useEffect, useMemo } from 'react'; 
 import { Plus, Search, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 import { type ClientCompany } from '@/types/company';
 import { getEmpresas } from '@/services/empresaService';
-<<<<<<< HEAD
-// ⬅️ NOVO: Importar o hook de autenticação
-import { useAuth } from '@/contexts/AuthContext'; 
-=======
->>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
+import { useAuth } from '@/contexts/AuthContext'; // Importar o hook de autenticação
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ClientCompanyTable } from './ClientCompanyTable'; // Importa a tabela
@@ -24,8 +16,7 @@ export function ClientCompanyPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
-<<<<<<< HEAD
-  // ⬅️ Puxa o objeto user do contexto
+  // Puxa o objeto user do contexto
   const { user } = useAuth(); 
 
   // --- LÓGICA DE RESTRIÇÃO DE ACESSO POR EMPRESA (TipoAcesso) ---
@@ -44,9 +35,6 @@ export function ClientCompanyPage() {
   const canAddCompany = user?.permissao === 'SuperAdmin'; 
   
   
-=======
-
->>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
   // Função de Carregamento de Dados (Fetch)
   const fetchEmpresas = async () => {
     setIsLoading(true);
@@ -60,10 +48,7 @@ export function ClientCompanyPage() {
     }
   };
 
-<<<<<<< HEAD
-  // ⬅️ O useEffect usa a função fetchEmpresas para carregar os dados
-=======
->>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
+  // O useEffect usa a função fetchEmpresas para carregar os dados
   useEffect(() => {
     fetchEmpresas();
   }, []);
@@ -80,10 +65,6 @@ export function ClientCompanyPage() {
   }, [empresas, searchTerm]);
 
   const handleCadastrarEmpresa = () => {
-<<<<<<< HEAD
-=======
-    // Redireciona para a rota de cadastro (a ser implementada)
->>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
     navigate('/empresas/cadastrar'); 
   };
   
@@ -91,17 +72,12 @@ export function ClientCompanyPage() {
   const totalEmpresas = empresas.length;
 
   return (
-<<<<<<< HEAD
-=======
-    // O p-8 pt-6 simula o padding interno da área de conteúdo
->>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
     <div className="flex-1 space-y-6 p-8 pt-6">
       {/* HEADER DA PÁGINA: Título e Botão de Ação */}
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold tracking-tight">Gestão de Empresas Clientes</h1>
-<<<<<<< HEAD
         
-        {/* ⬅️ RESTRIÇÃO DE PERMISSÃO: O botão só aparece para SuperAdmin */}
+        {/* RESTRIÇÃO DE PERMISSÃO: O botão só aparece para SuperAdmin */}
         {canAddCompany && (
           <Button onClick={handleCadastrarEmpresa}>
             <Plus className="mr-2 size-4" /> Cadastrar Empresa
@@ -110,14 +86,6 @@ export function ClientCompanyPage() {
       </div>
 
       {/* Estatísticas (Total de empresas) */}
-=======
-        <Button onClick={handleCadastrarEmpresa}>
-          <Plus className="mr-2 size-4" /> Cadastrar Empresa
-        </Button>
-      </div>
-
-      {/* Estatísticas (170 empresas cadastradas) */}
->>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
       <p className="text-muted-foreground">
         {totalEmpresas} empresas cadastradas
       </p>
@@ -131,16 +99,9 @@ export function ClientCompanyPage() {
               placeholder="Buscar por empresa..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-<<<<<<< HEAD
               className="pl-10"
             />
         </div>
-=======
-              className="pl-10" // Adiciona padding para o ícone
-            />
-        </div>
-        {/* Botão de Busca (Opcional: A busca já é feita em tempo real no input) */}
->>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
         <Button variant="outline">Buscar</Button> 
       </div>
 
@@ -151,15 +112,11 @@ export function ClientCompanyPage() {
           <p className="ml-2">Carregando dados...</p>
         </div>
       ) : (
-<<<<<<< HEAD
-        // ⬅️ CONEXÃO: Passa a função fetchEmpresas para o recarregamento pós-exclusão
+        // CONEXÃO: Passa a função fetchEmpresas para o recarregamento pós-exclusão
         <ClientCompanyTable 
             companies={filteredEmpresas} 
             onDeleteSuccess={fetchEmpresas} 
         />
-=======
-        <ClientCompanyTable companies={filteredEmpresas} />
->>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
       )}
     </div>
   );

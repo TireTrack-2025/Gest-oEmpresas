@@ -7,36 +7,26 @@ import { type User, type TipoAcesso } from '@/contexts/AuthContext'; // Tipos de
  * Tipagem das credenciais esperadas no formulário de login.
  */
 export interface LoginCredentials {
-<<<<<<< HEAD
     email: string;
     senha: string;
-=======
-  email: string;
-  senha: string;
->>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
 }
 
 /**
  * Tipagem da resposta de autenticação que a API deve retornar.
  */
 export interface AuthResponse {
-<<<<<<< HEAD
     user: User; // O objeto User completo com tipoAcesso e permissões
     token: string;
 }
 
 /**
- * ⬅️ NOVO: Tipagem dos dados esperados para o Cadastro de Usuário.
+ * ⬅️ Tipagem dos dados esperados para o Cadastro de Usuário.
  */
 export interface RegisterData {
     nome: string;
     email: string;
     senha: string;
     // Outros campos como permissao, tipoAcesso seriam definidos pelo backend
-=======
-  user: User; // O objeto User completo com tipoAcesso e permissões
-  token: string;
->>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
 }
 
 
@@ -72,7 +62,6 @@ const MOCK_USERS: { [key: string]: User } = {
 
 /**
  * Função responsável por enviar as credenciais para a API e receber o token/usuário.
- * * Em produção, esta função faria a chamada real usando o 'api' do Axios.
  */
 export const login = async (credentials: LoginCredentials): Promise<{ data: AuthResponse }> => {
     // 1. Em Produção (Comente o MOCK abaixo e use este código):
@@ -99,9 +88,8 @@ export const login = async (credentials: LoginCredentials): Promise<{ data: Auth
     throw new Error('Credenciais inválidas. Tente proprietaria@track.com / 123');
 };
 
-<<<<<<< HEAD
 /**
- * ⬅️ NOVO: Função mockada para simular o Cadastro de um novo usuário.
+ * ⬅️ Função mockada para simular o Cadastro de um novo usuário.
  */
 export const register = async (data: RegisterData): Promise<{ status: number }> => {
     // 1. Em Produção: return api.post('/auth/register', data);
@@ -114,14 +102,7 @@ export const register = async (data: RegisterData): Promise<{ status: number }> 
         throw new Error('A senha deve ter pelo menos 3 caracteres.');
     }
     
-    // Em um cenário real, você adicionaria o usuário ao MOCK_USERS para poder logar depois.
-    // Neste momento, apenas simulamos o sucesso da requisição.
     console.log("MOCK: Usuário cadastrado com sucesso:", data.email);
     
     return { status: 201 }; // Retorna o status de Criação bem-sucedida
 };
-=======
-
-// Função de logout (Opcional: pode ser tratada apenas no AuthContext)
-// export const logout = () => api.post('/auth/logout');
->>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
