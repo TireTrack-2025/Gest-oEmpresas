@@ -7,14 +7,20 @@ import { type User, type TipoAcesso } from '@/contexts/AuthContext'; // Tipos de
  * Tipagem das credenciais esperadas no formulário de login.
  */
 export interface LoginCredentials {
+<<<<<<< HEAD
     email: string;
     senha: string;
+=======
+  email: string;
+  senha: string;
+>>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
 }
 
 /**
  * Tipagem da resposta de autenticação que a API deve retornar.
  */
 export interface AuthResponse {
+<<<<<<< HEAD
     user: User; // O objeto User completo com tipoAcesso e permissões
     token: string;
 }
@@ -27,6 +33,10 @@ export interface RegisterData {
     email: string;
     senha: string;
     // Outros campos como permissao, tipoAcesso seriam definidos pelo backend
+=======
+  user: User; // O objeto User completo com tipoAcesso e permissões
+  token: string;
+>>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
 }
 
 
@@ -89,6 +99,7 @@ export const login = async (credentials: LoginCredentials): Promise<{ data: Auth
     throw new Error('Credenciais inválidas. Tente proprietaria@track.com / 123');
 };
 
+<<<<<<< HEAD
 /**
  * ⬅️ NOVO: Função mockada para simular o Cadastro de um novo usuário.
  */
@@ -109,3 +120,8 @@ export const register = async (data: RegisterData): Promise<{ status: number }> 
     
     return { status: 201 }; // Retorna o status de Criação bem-sucedida
 };
+=======
+
+// Função de logout (Opcional: pode ser tratada apenas no AuthContext)
+// export const logout = () => api.post('/auth/logout');
+>>>>>>> 0f00bc0b01e6f138ca44129be77bb678ebcc1336
