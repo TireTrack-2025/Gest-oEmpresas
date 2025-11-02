@@ -7,16 +7,26 @@ import { type User, type TipoAcesso } from '@/contexts/AuthContext'; // Tipos de
  * Tipagem das credenciais esperadas no formulário de login.
  */
 export interface LoginCredentials {
-  email: string;
-  senha: string;
+    email: string;
+    senha: string;
 }
 
 /**
  * Tipagem da resposta de autenticação que a API deve retornar.
  */
 export interface AuthResponse {
-  user: User; // O objeto User completo com tipoAcesso e permissões
-  token: string;
+    user: User; // O objeto User completo com tipoAcesso e permissões
+    token: string;
+}
+
+/**
+ * ⬅️ NOVO: Tipagem dos dados esperados para o Cadastro de Usuário.
+ */
+export interface RegisterData {
+    nome: string;
+    email: string;
+    senha: string;
+    // Outros campos como permissao, tipoAcesso seriam definidos pelo backend
 }
 
 
@@ -79,6 +89,23 @@ export const login = async (credentials: LoginCredentials): Promise<{ data: Auth
     throw new Error('Credenciais inválidas. Tente proprietaria@track.com / 123');
 };
 
+/**
+ * ⬅️ NOVO: Função mockada para simular o Cadastro de um novo usuário.
+ */
+export const register = async (data: RegisterData): Promise<{ status: number }> => {
+    // 1. Em Produção: return api.post('/auth/register', data);
 
-// Função de logout (Opcional: pode ser tratada apenas no AuthContext)
-// export const logout = () => api.post('/auth/logout');
+    // 2. MOCK PARA TESTES:
+    await new Promise(resolve => setTimeout(resolve, 800)); // Simula latência de rede
+    
+    // Simula uma regra de backend simples
+    if (data.senha.length < 3) {
+        throw new Error('A senha deve ter pelo menos 3 caracteres.');
+    }
+    
+    // Em um cenário real, você adicionaria o usuário ao MOCK_USERS para poder logar depois.
+    // Neste momento, apenas simulamos o sucesso da requisição.
+    console.log("MOCK: Usuário cadastrado com sucesso:", data.email);
+    
+    return { status: 201 }; // Retorna o status de Criação bem-sucedida
+};
