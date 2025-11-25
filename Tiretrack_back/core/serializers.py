@@ -12,12 +12,21 @@ from .models import (
 
 
 class EmpresaSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True, required=True)
+
     class Meta:
         model = Empresa
-        fields = ["id", "username", "email", "nome", "cnpj", "data_contrato", "status_assinatura"]
+        fields = [
+            "id", "username", "email", "nome", "cnpj", "data_contrato",
+            "status_assinatura", "password"
+        ]
 
-
-
+    def create(self, validated_data):
+        password = validated_data.pop("password")
+        empresa = Empresa(**validated_data)
+        empresa.set_password(password)  
+        empresa.save()
+        return empresa
 
 
 class EstoqueSerializer(serializers.ModelSerializer):
