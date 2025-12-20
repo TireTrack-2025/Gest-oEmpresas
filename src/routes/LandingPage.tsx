@@ -1,4 +1,4 @@
-// src/routes/LandingPage.tsx
+// src/routes/landingPage.tsx
 
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -8,19 +8,25 @@ export function LandingPage() {
     const { user } = useAuth();
     const navigate = useNavigate();
 
+    // Este useEffect decide para onde o usuário deve ser enviado APÓS o login.
     useEffect(() => {
+        // Redireciona o usuário com base no tipo de acesso após o login
         if (user?.tipoAcesso === 'Proprietaria') {
-            // Se for nossa empresa, vá para a gestão de empresas (principal)
+            // Nossa empresa (SuperAdmin/Admin): Vai para a gestão de empresas
             navigate('/empresas', { replace: true });
         } else if (user?.tipoAcesso === 'Cliente') {
-            // Se for uma empresa cliente, vá para o dashboard específico dela
+            // Empresa Cliente (Gerente/Operador): Vai para o dashboard específico
             navigate('/dashboard', { replace: true }); 
         } else {
-            // Em qualquer outro caso inesperado, vá para a home genérica
+            // Fallback (Se o tipoAcesso não estiver definido, vai para o dashboard)
             navigate('/dashboard', { replace: true }); 
         }
     }, [user, navigate]);
 
-    // Mostra um spinner enquanto decide para onde ir
-    return <div className="min-h-screen flex items-center justify-center">Redirecionando...</div>;
+    // Mostra um loader simples enquanto o redirecionamento ocorre
+    return (
+        <div className="min-h-screen flex items-center justify-center text-lg text-muted-foreground">
+            Verificando permissões e redirecionando...
+        </div>
+    );
 }

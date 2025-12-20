@@ -1,108 +1,47 @@
 // src/services/authService.ts
 
 import { api } from './api';
-import { type User, type TipoAcesso } from '@/contexts/AuthContext'; // Tipos definidos no AuthContext
+import { type User } from '@/contexts/AuthContext'; 
 
-/**
- * Tipagem das credenciais esperadas no formulário de login.
- */
 export interface LoginCredentials {
-    email: string;
-    senha: string;
+  email: string;
+  senha: string;
 }
 
-/**
- * Tipagem da resposta de autenticação que a API deve retornar.
- */
 export interface AuthResponse {
-    user: User; // O objeto User completo com tipoAcesso e permissões
-    token: string;
+  user: User; 
+  token: string;
 }
 
-/**
- * ⬅️ Tipagem dos dados esperados para o Cadastro de Usuário.
- */
-export interface RegisterData {
-    nome: string;
-    email: string;
-    senha: string;
-    // Outros campos como permissao, tipoAcesso seriam definidos pelo backend
-}
-
-
-// --- MOCK DE DADOS DE LOGIN PARA TESTES RÁPIDOS ---
-// O backend usaria o endpoint real, mas o mock permite testar a lógica do AuthContext.
-
-const MOCK_USERS: { [key: string]: User } = {
-    // 1. Usuário da Empresa Proprietária (Vê tudo)
-    'proprietaria@track.com': {
-        id: 1,
-        nome: 'Super Administrador',
-        permissao: 'SuperAdmin',
-        tipoAcesso: 'Proprietaria',
-        empresaId: null, // Proprietária não tem ID de cliente
-    },
-    // 2. Usuário da Empresa Cliente (Vê apenas sua frota)
-    'cliente@arrecife.com': {
-        id: 101,
-        nome: 'João Gerente Cliente',
-        permissao: 'Admin',
-        tipoAcesso: 'Cliente',
-        empresaId: 'cliente-arrecife-123', // ID da empresa a que ele pertence
-    },
-    // 3. Usuário Cliente com Acesso Limitado
-    'operador@arrecife.com': {
-        id: 102,
-        nome: 'Maria Operadora',
-        permissao: 'Operador',
-        tipoAcesso: 'Cliente',
-        empresaId: 'cliente-arrecife-123',
-    }
-};
-
-/**
- * Função responsável por enviar as credenciais para a API e receber o token/usuário.
- */
 export const login = async (credentials: LoginCredentials): Promise<{ data: AuthResponse }> => {
-    // 1. Em Produção (Comente o MOCK abaixo e use este código):
-    // const response = await api.post<AuthResponse>('/auth/login', credentials);
-    // return response;
+  
+  try {
+    const payload = {
+      username: credentials.email, 
+      password: credentials.senha
+    };
 
-    // 2. MOCK PARA TESTES:
-    await new Promise(resolve => setTimeout(resolve, 800)); // Simula latência de rede
+    const response = await api.post('/token/', payload);
+
+    const token = response.data.access;
+    const user = response.data.user; 
+
+    localStorage.setItem('token', token);
+
+    return {
+      data: {
+        token: token,
+        user: user
+      }
+    };
+
+  } catch (error: any) {
+    console.error("Erro ao tentar fazer login:", error);
     
-    // Procura o usuário no mock pelo email e verifica a senha
-    const mockUser = MOCK_USERS[credentials.email];
-
-    // Aqui, a senha é sempre '123' para simplificar o mock.
-    if (mockUser && credentials.senha === '123') {
-        return {
-            data: {
-                token: `mock-token-${mockUser.permissao}-${mockUser.id}`,
-                user: mockUser
-            }
-        };
+    if (error.response && error.response.status === 401) {
+       throw new Error('Usuário ou senha incorretos.');
     }
     
-    // Se falhar
-    throw new Error('Credenciais inválidas. Tente proprietaria@track.com / 123');
-};
-
-/**
- * ⬅️ Função mockada para simular o Cadastro de um novo usuário.
- */
-export const register = async (data: RegisterData): Promise<{ status: number }> => {
-    // 1. Em Produção: return api.post('/auth/register', data);
-
-    // 2. MOCK PARA TESTES:
-    await new Promise(resolve => setTimeout(resolve, 800)); // Simula latência de rede
-    
-    // Simula uma regra de backend simples
-    if (data.senha.length < 3) {
-        throw new Error('A senha deve ter pelo menos 3 caracteres.');
-    }
-    
-    console.log("MOCK: Usuário cadastrado com sucesso:", data.email);
-    
-    return { status: 201 }; // Retorna o status de Criação bem-sucedida
+    throw new Error('Falha ao conectar com o servidor. Verifique se o Django está rodando.');
+  }
 };

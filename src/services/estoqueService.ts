@@ -1,15 +1,17 @@
 // src/services/estoqueService.ts
+import { api } from './api';
+import { type AxiosResponse } from 'axios';
 
-import {api} from './api';
-
-interface EstoqueResumo {
-    totalVeiculos: number;
-    totalPneus: number;
-    pneusEmUso: number;
-    pneusEmEstoque: number;
-    veiculosAtivos: number;
+export interface EstoqueResumo {
+  totalVeiculos: number;
+  totalPneus: number;
+  pneusEmUso: number;
+  pneusEmEstoque: number;
+  veiculosAtivos: number;
+  pneusEmManutencao: number; 
+  pneusDescartados: number;
 }
 
-export const getEstoqueResumo = () => {
-  return api.get<EstoqueResumo>('/inventario/resumo'); 
+export const getEstoqueResumo = async (): Promise<AxiosResponse<EstoqueResumo>> => {
+  return api.get<EstoqueResumo>('/inventario/resumo/');
 };

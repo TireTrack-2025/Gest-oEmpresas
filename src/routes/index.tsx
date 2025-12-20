@@ -1,63 +1,53 @@
-// Localização: src/routes/index.tsx (Atualizado)
+// src/routes/index.tsx
 
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 
-// Componentes do Módulo de Autenticação
+// CORREÇÃO 1: O caminho correto baseado no seu print é dentro de /ui
+import AnaliseGPU from '@/components/AnaliseGPU';
+
 import Dashboard from '@/modules/dashboard/index'; 
-import { LoginPage } from '@/modules/auth/loginPage';
-import { RegisterPage } from '@/modules/auth/RegisterPage'; 
-import { PrivateRoute } from './privateRoute';     
-// Componente que decide o destino
-import { LandingPage } from './LandingPage'; 
-
-// Componentes da Aplicação Principal
+import { PrivateRoute } from './privateRoute';
+import { LandingPage } from './landingPage';
 import { ClientCompanyPage } from '@/modules/companies/ClientCompanyPage'; 
 import { CompanyFormPage } from '@/modules/companies/CompanyFormPage'; 
 import MainLayout from '@/components/layout/MainLayout';
 import { VeiculosPage } from '@/pages/VeiculosPage';
 import { PneusPage } from '@/pages/PneusPage';
 import { EstoquePage } from '@/pages/EstoquePage';
+import { UserManagementPage } from '@/modules/users/UserManagementPage';
 
+// CORREÇÃO 2: Importamos o componente com o nome novo (SimulacaoPage)
+import { SimulacaoPage } from '@/pages/SimulacaoPage';
 
 export function AppRoutes() {
-  return (
-    <Routes>
-      
-      {/* 1. ROTAS PÚBLICAS (Acessíveis sem login) */}
-      <Route path='/login' element={<LoginPage />} />
-      <Route path='/register' element={<RegisterPage />} /> 
+  return (
+    <Routes>
+      
+      {/* Rota de Login (Tela AnaliseGPU) */}
+      <Route path='/login' element={<AnaliseGPU />} />
 
-      {/* 2. ROTAS PROTEGIDAS (Verificadas pelo PrivateRoute) */}
-      <Route element={<PrivateRoute />}>
-        
-        {/* Rota Raiz agora vai para o componente de Decisão */}
-        <Route path="/" element={<LandingPage />} />
+      <Route element={<PrivateRoute />}>
+        
+        <Route path="/" element={<LandingPage />} />
 
-        {/* Rotas que usam o Layout Principal (Sidebar + Header) */}
-        <Route element={<MainLayout />}> 
+        <Route element={<MainLayout />}> 
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/usuarios" element={<UserManagementPage />} /> 
+          <Route path="/estoque" element={<EstoquePage />} /> 
+          <Route path="/veiculos" element={<VeiculosPage/>}/>
+          <Route path="/pneus" element={<PneusPage />} />
+          
+         
+          <Route path="/paralelismo" element={<SimulacaoPage />} />
 
-          {/* ROTA PRINCIPAL DE ESTOQUE */}
-          <Route path="/estoque" element={<EstoquePage />} /> 
-          
-          {/* Rotas que aparecem no Layout */}
-          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/empresas" element={<ClientCompanyPage />} /> 
+          <Route path="/empresas/cadastrar" element={<CompanyFormPage />} /> 
+          <Route path="/empresas/editar/:id" element={<CompanyFormPage />} />
+        </Route>
+      </Route>
+      
+      <Route path="*" element={<div>Página Não Encontrada</div>} />
 
-          {/* ROTA Implementada para a página de veículos */}
-          <Route path="/veiculos" element={<VeiculosPage/>}/>
-
-          {/* ROTA Implementada para a página de pneus */}
-          <Route path="/pneus" element={<PneusPage />} />
-
-          {/* ROTAS DA GESTÃO DE EMPRESAS (Sua funcionalidade) */}
-          <Route path="/empresas" element={<ClientCompanyPage />} /> 
-          <Route path="/empresas/cadastrar" element={<CompanyFormPage />} /> 
-          <Route path="/empresas/editar/:id" element={<CompanyFormPage />} />
-        </Route>
-      </Route>
-      
-      {/* Opcional: Rota para tratar URLs que não existem (404) */}
-      <Route path="*" element={<div>Página Não Encontrada</div>} />
-
-    </Routes>
-  );
+    </Routes>
+  );
 }
